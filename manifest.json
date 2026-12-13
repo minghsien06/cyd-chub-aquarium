@@ -1,0 +1,8 @@
+{
+  "name": "台灣溪流魚缸 - 溪哥",
+  "version": "1.0.0",
+  "builds": [{
+    "chipFamily": "ESP32",
+    "parts": [{ "path": "firmware.bin", "offset": 0 }]
+  }]
+}

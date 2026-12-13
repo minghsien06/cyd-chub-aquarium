@@ -385,6 +385,7 @@ void setup() {
   digitalWrite(21, HIGH);
 
   tft.init();
+  tft.invertDisplay(false);
   tft.setRotation(1);
   canvas.setColorDepth(16);
   canvas.createSprite(W, H);

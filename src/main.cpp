@@ -10,7 +10,6 @@
 #define XPT2046_CLK  25
 #define XPT2046_CS   33
 
-SPIClass touchSPI = SPIClass(VSPI);
 XPT2046_Touchscreen ts(XPT2046_CS, XPT2046_IRQ);
 TFT_eSPI tft = TFT_eSPI();
 TFT_eSprite canvas = TFT_eSprite(&tft);
@@ -390,8 +389,8 @@ void setup() {
   canvas.setColorDepth(16);
   canvas.createSprite(W, H);
 
-  touchSPI.begin(XPT2046_CLK, XPT2046_MISO, XPT2046_MOSI, XPT2046_CS);
-  ts.begin(touchSPI);
+  SPI.begin(XPT2046_CLK, XPT2046_MISO, XPT2046_MOSI, XPT2046_CS);
+  ts.begin();
   ts.setRotation(1);
 
   randomSeed(analogRead(34));
